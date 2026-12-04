@@ -181,7 +181,6 @@ services:
       - Pickarr__Plex__Url=http://host.docker.internal:32400
       - Pickarr__Plex__Token=${PLEX_TOKEN}
       - Pickarr__Plex__LibraryPathInPlex=/media/Musiques/pickarr # le dossier tel que Plex le voit
-      - Pickarr__LastFm__ApiKey=${LASTFM_API_KEY}
       - Pickarr__Discogs__Token=${DISCOGS_TOKEN}
     volumes:
       - /opt/appdata/pickarr:/data
@@ -193,7 +192,7 @@ services:
 
   # --- 7. DECOUVERTES DE LA SEMAINE ---
 
-  # --- DISCOVERR (Last.fm -> pickarr (sous-dossier Decouvertes) -> playlist Plex, ménage des titres non aimés) ---
+  # --- DISCOVERR (ListenBrainz -> pickarr (sous-dossier Decouvertes) -> playlist Plex, ménage des titres non aimés) ---
   discoverr:
     image: ghcr.io/jboucly/discoverr:latest
     container_name: discoverr
@@ -208,7 +207,7 @@ services:
       - TZ=Europe/Paris
       - DISCOVERR_PASSWORD=${DISCOVERR_PASSWORD}
       - DISCOVERR_API_KEY=${DISCOVERR_API_KEY}
-      - LASTFM_API_KEY=${LASTFM_API_KEY}
+      - LISTENBRAINZ_TOKEN=${LISTENBRAINZ_TOKEN} # obligatoire depuis la v3.0.0
       # Les découvertes vont dans Musiques/pickarr/Decouvertes (sous-dossier de la bibliothèque du pickarr principal)
       - PICKARR_URL=http://pickarr:8080
       - PICKARR_API_KEY=${PICKARR_API_KEY}
@@ -221,7 +220,7 @@ services:
       - PLEX_MUSIC_ROOT=/media/Musiques
       - DISCOVERY_SUBDIR=pickarr/Decouvertes
       # Premier démarrage seulement : profil « Moi » créé avec ce compte, et mode simulation activé.
-      - LASTFM_USER=${LASTFM_USER}
+      - LISTENBRAINZ_USER=${LISTENBRAINZ_USER}
       - DRY_RUN=${DISCOVERR_DRY_RUN:-true}
     volumes:
       - /opt/appdata/discoverr:/data
