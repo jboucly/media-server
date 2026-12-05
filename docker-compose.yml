@@ -229,6 +229,30 @@ services:
       - pickarr
     restart: unless-stopped
 
+  # --- MULTI-SCROBBLER (écoutes Plex/Plexamp -> ListenBrainz, en direct, sans passer par Last.fm) ---
+  # Par défaut, seules les écoutes du compte du PLEX_TOKEN (et de l'utilisateur local) sont envoyées,
+  # et seulement depuis les bibliothèques de type Musique. Tableau de bord sur le port 9078.
+  multi-scrobbler:
+    image: foxxmd/multi-scrobbler:latest
+    container_name: multi-scrobbler
+    user: "1000:1000"
+    extra_hosts:
+      - host.docker.internal:host-gateway # Plex est en network_mode host
+    ports:
+      - 9078:9078
+    environment:
+      - TZ=Europe/Paris
+      - PLEX_ID=plex
+      - PLEX_URL=http://host.docker.internal:32400
+      - PLEX_TOKEN=${PLEX_TOKEN}
+      - LZ_ID=listenbrainz
+      - LZ_TOKEN=${LISTENBRAINZ_TOKEN}
+      - LZ_USER=${LISTENBRAINZ_USER}
+      - ADMIN_SETUP_PW=${MULTI_SCROBBLER_ADMIN_SETUP_PW}
+    volumes:
+      - /opt/appdata/multi-scrobbler:/config
+    restart: unless-stopped
+
 volumes:
   plex_config:
   lidarr_config:
