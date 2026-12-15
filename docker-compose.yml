@@ -232,6 +232,8 @@ services:
   # --- MULTI-SCROBBLER (écoutes Plex/Plexamp -> ListenBrainz, en direct, sans passer par Last.fm) ---
   # Par défaut, seules les écoutes du compte du PLEX_TOKEN (et de l'utilisateur local) sont envoyées,
   # et seulement depuis les bibliothèques de type Musique. Tableau de bord sur le port 9078.
+  # Also receives browser plays (e.g. SoundCloud) from the Web Scrobbler extension through the
+  # webhook http://<LXC-IP>:9078/api/webscrobbler (source enabled by WS_ID).
   multi-scrobbler:
     image: foxxmd/multi-scrobbler:latest
     container_name: multi-scrobbler
@@ -249,6 +251,7 @@ services:
       - LZ_TOKEN=${LISTENBRAINZ_TOKEN}
       - LZ_USER=${LISTENBRAINZ_USER}
       - ADMIN_SETUP_PW=${MULTI_SCROBBLER_ADMIN_SETUP_PW}
+      - WS_ID=webscrobbler # Web Scrobbler extension source (webhook /api/webscrobbler)
     volumes:
       - /opt/appdata/multi-scrobbler:/config
     restart: unless-stopped
